@@ -1,0 +1,84 @@
+{% macro flash_banner() -%}
+    {% if session("status") %}
+        <div class="mb-6 flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 text-sm font-medium text-emerald-900 shadow-xs">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
+                <span>{{ session("status") }}</span>
+            </div>
+        </div>
+    {% endif %}
+{%- endmacro %}
+
+{% macro post_status_badge(status) -%}
+    {% if status == "published" %}
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Published
+        </span>
+    {% elif status == "scheduled" %}
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/20">
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>Scheduled
+        </span>
+    {% elif status == "archived" %}
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 ring-1 ring-inset ring-zinc-500/20">
+            Archived
+        </span>
+    {% else %}
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700 ring-1 ring-inset ring-sky-600/20">
+            Draft
+        </span>
+    {% endif %}
+{%- endmacro %}
+
+{% macro comment_status_badge(status) -%}
+    {% if status == "approved" %}
+        <span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">Approved</span>
+    {% elif status == "spam" %}
+        <span class="inline-flex items-center rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700 ring-1 ring-inset ring-rose-600/20">Spam</span>
+    {% else %}
+        <span class="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/20">Pending</span>
+    {% endif %}
+{%- endmacro %}
+
+{% macro role_badge(role) -%}
+    {% if role == "admin" %}
+        <span class="inline-flex items-center rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700 ring-1 ring-inset ring-rose-600/20">Admin</span>
+    {% elif role == "editor" %}
+        <span class="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-600/20">Editor</span>
+    {% elif role == "author" %}
+        <span class="inline-flex items-center rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-700 ring-1 ring-inset ring-sky-600/20">Author</span>
+    {% else %}
+        <span class="inline-flex items-center rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700 ring-1 ring-inset ring-zinc-500/20">Reader</span>
+    {% endif %}
+{%- endmacro %}
+
+{% macro field_error(field) -%}
+    {% if error(field) %}
+        <p class="mt-1.5 text-xs font-medium text-rose-600">{{ error(field) }}</p>
+    {% endif %}
+{%- endmacro %}
+
+{% macro pagination(paginator) -%}
+    {% if paginator.last_page > 1 %}
+        <nav class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200 pt-6" aria-label="Pagination">
+            <p class="text-sm text-zinc-500">
+                Showing <span class="font-medium text-zinc-900">{{ paginator.from|default(0) }}</span>–<span class="font-medium text-zinc-900">{{ paginator.to|default(0) }}</span>
+                of <span class="font-medium text-zinc-900">{{ paginator.total }}</span>
+            </p>
+            <div class="flex items-center gap-2">
+                {% if paginator.prev_page_url %}
+                    <a href="{{ paginator.prev_page_url }}" class="rounded-lg border border-zinc-200 bg-white px-3.5 py-1.5 text-sm font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-50">
+                        &larr; Previous
+                    </a>
+                {% endif %}
+                <span class="px-2 text-xs font-medium text-zinc-500">
+                    Page {{ paginator.current_page }} of {{ paginator.last_page }}
+                </span>
+                {% if paginator.next_page_url %}
+                    <a href="{{ paginator.next_page_url }}" class="rounded-lg border border-zinc-200 bg-white px-3.5 py-1.5 text-sm font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-50">
+                        Next &rarr;
+                    </a>
+                {% endif %}
+            </div>
+        </nav>
+    {% endif %}
+{%- endmacro %}

@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-serif: 'Instrument Serif', Georgia, Cambria, 'Times New Roman', Times, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Editorial Markdown Prose Styling */
+.cms-prose {
+    color: #27272a;
+    line-height: 1.8;
+    font-size: 1.0625rem;
+}
+
+.cms-prose > * + * {
+    margin-top: 1.25rem;
+}
+
+.cms-prose h1,
+.cms-prose h2,
+.cms-prose h3,
+.cms-prose h4 {
+    color: #09090b;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+    margin-top: 2.25rem;
+}
+
+.cms-prose h1 {
+    font-size: 2rem;
+}
+
+.cms-prose h2 {
+    font-size: 1.55rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid #e4e4e7;
+}
+
+.cms-prose h3 {
+    font-size: 1.25rem;
+}
+
+.cms-prose a {
+    color: var(--cms-accent, #e11d48);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 500;
+}
+
+.cms-prose a:hover {
+    opacity: 0.82;
+}
+
+.cms-prose ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+}
+
+.cms-prose ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+}
+
+.cms-prose li + li {
+    margin-top: 0.4rem;
+}
+
+.cms-prose blockquote {
+    border-left: 3px solid var(--cms-accent, #e11d48);
+    padding-left: 1.15rem;
+    color: #52525b;
+    font-style: italic;
+}
+
+.cms-prose code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background-color: #f4f4f5;
+    color: #18181b;
+    padding: 0.15rem 0.375rem;
+    border-radius: 0.375rem;
+}
+
+.cms-prose pre {
+    background-color: #09090b;
+    color: #f4f4f5;
+    padding: 1.125rem 1.25rem;
+    border-radius: 0.75rem;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.65;
+}
+
+.cms-prose pre code {
+    background-color: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+.cms-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+}
+
+.cms-prose th,
+.cms-prose td {
+    border: 1px solid #e4e4e7;
+    padding: 0.625rem 0.875rem;
+    text-align: left;
+}
+
+.cms-prose th {
+    background-color: #fafafa;
+    font-weight: 600;
+}
+
+.cms-prose hr {
+    border: 0;
+    border-top: 1px solid #e4e4e7;
+    margin: 2.25rem 0;
+}
+
+.cms-prose img {
+    border-radius: 0.75rem;
+    max-width: 100%;
+    height: auto;
+}

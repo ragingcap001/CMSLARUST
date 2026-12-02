@@ -1,0 +1,60 @@
+{% extends "layouts.admin" %}
+{% import "components.ui" as ui %}
+
+{% block page_title %}Team &amp; Roles{% endblock %}
+
+{% block content %}
+    <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
+        <table class="min-w-full divide-y divide-zinc-200 text-sm">
+            <thead class="bg-zinc-50 text-left text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                <tr>
+                    <th class="px-6 py-3.5">Member</th>
+                    <th class="px-4 py-3.5">Role</th>
+                    <th class="px-4 py-3.5">Content</th>
+                    <th class="px-6 py-3.5 text-right">Role Assignment</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-100">
+                {% for member in users %}
+                    <tr class="hover:bg-zinc-50/70">
+                        <td class="px-6 py-4">
+                            <p class="font-semibold text-zinc-950">{{ member.name }}</p>
+                            <p class="text-xs text-zinc-500">{{ member.email }}</p>
+                        </td>
+                        <td class="px-4 py-4">{{ ui.role_badge(member.role) }}</td>
+                        <td class="px-4 py-4 text-xs text-zinc-600">
+                            {{ member.posts_count|default(0) }} posts &middot; {{ member.pages_count|default(0) }} pages
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center justify-end gap-2">
+                                <form method="POST" action="{{ route('admin::users::update', member) }}" class="flex items-center gap-2">
+                                    {{ csrf_field() }}
+                                    <input type="hidden" name="_method" value="PATCH">
+                                    <select name="role" class="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs">
+                                        <option value="admin" {{ "selected" if member.role == "admin" }}>Administrator</option>
+                                        <option value="editor" {{ "selected" if member.role == "editor" }}>Editor</option>
+                                        <option value="author" {{ "selected" if member.role == "author" }}>Author</option>
+                                        <option value="reader" {{ "selected" if member.role == "reader" }}>Reader</option>
+                                    </select>
+                                    <button type="submit" class="rounded-lg bg-zinc-900 px-3 py-1 text-xs font-semibold text-white hover:bg-zinc-800">
+                                        Save
+                                    </button>
+                                </form>
+
+                                {% if current_user and current_user.id != member.id %}
+                                    <form method="POST" action="{{ route('admin::users::destroy', member) }}" data-confirm="Delete user '{{ member.name }}'?">
+                                        {{ csrf_field() }}
+                                        <input type="hidden" name="_method" value="DELETE">
+                                        <button type="submit" class="rounded-lg border border-rose-200 px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50">
+                                            Remove
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
