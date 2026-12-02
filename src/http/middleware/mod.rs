@@ -1,5 +1,4 @@
 use laravel::http::{Next, Request, Response, middleware};
-use laravel::prelude::*;
 
 use crate::actions;
 use crate::models::{Category, CmsPage, Comment, CommentStatus, User, UserPolicy};

@@ -17,7 +17,7 @@ pub async fn database() -> laravel::Result<()> {
         name: "Adaeze Okafor",
         email: "admin@cmslarust.test",
         email_verified_at: laravel::now(),
-        password: Password::new("password"),
+        password: Password::from("password"),
         role: UserRole::Admin,
         bio: "Chief Editor & Systems Architect",
     })
@@ -27,7 +27,7 @@ pub async fn database() -> laravel::Result<()> {
         name: "Tunde Balogun",
         email: "editor@cmslarust.test",
         email_verified_at: laravel::now(),
-        password: Password::new("password"),
+        password: Password::from("password"),
         role: UserRole::Editor,
         bio: "Managing Editor covering Rust web infrastructure and developer tooling.",
     })
@@ -37,7 +37,7 @@ pub async fn database() -> laravel::Result<()> {
         name: "Clara Chen",
         email: "author@cmslarust.test",
         email_verified_at: laravel::now(),
-        password: Password::new("password"),
+        password: Password::from("password"),
         role: UserRole::Author,
         bio: "Staff Writer exploring headless architectures and edge publishing.",
     })

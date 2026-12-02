@@ -223,7 +223,7 @@ pub async fn update(
     user.authorize(PostPolicy::update, &post).await?;
 
     let was_published = post.status == PostStatus::Published;
-    let form = payload.into_inner();
+    let (form, _) = payload.into_parts();
 
     update!(post { ..form }).await?;
 

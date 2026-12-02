@@ -1,7 +1,6 @@
 use laravel::auth::{Access, policy};
 use laravel::db::Json as DbJson;
 use laravel::model::{Faker, IntoCreate, create, factory, model};
-use laravel::prelude::*;
 use laravel::str;
 use laravel::time::Timestamp;
 
