@@ -40,11 +40,7 @@ impl WebhookEndpoint {
     }
 
     pub fn subscribes_to(&self, event_name: &str) -> bool {
-        self.is_active
-            && self
-                .events
-                .iter()
-                .any(|item| item == "*" || item == event_name)
+        self.is_active && self.events.iter().any(|item| item == "*" || item == event_name)
     }
 }
 

@@ -43,9 +43,7 @@ pub async fn create_admin(
     })
     .await?;
 
-    console.success(format!(
-        "Created Administrator account `{normalized_email}`."
-    ));
+    console.success(format!("Created Administrator account `{normalized_email}`."));
 
     Ok(())
 }

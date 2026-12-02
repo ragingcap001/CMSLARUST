@@ -1,5 +1,4 @@
 use laravel::db::seeder;
-use laravel::hash::Password;
 use laravel::model::create;
 use laravel::prelude::*;
 
@@ -17,7 +16,7 @@ pub async fn database() -> laravel::Result<()> {
         name: "Adaeze Okafor",
         email: "admin@cmslarust.test",
         email_verified_at: laravel::now(),
-        password: Password::from("password"),
+        password: "password",
         role: UserRole::Admin,
         bio: "Chief Editor & Systems Architect",
     })
@@ -27,7 +26,7 @@ pub async fn database() -> laravel::Result<()> {
         name: "Tunde Balogun",
         email: "editor@cmslarust.test",
         email_verified_at: laravel::now(),
-        password: Password::from("password"),
+        password: "password",
         role: UserRole::Editor,
         bio: "Managing Editor covering Rust web infrastructure and developer tooling.",
     })
@@ -37,7 +36,7 @@ pub async fn database() -> laravel::Result<()> {
         name: "Clara Chen",
         email: "author@cmslarust.test",
         email_verified_at: laravel::now(),
-        password: Password::from("password"),
+        password: "password",
         role: UserRole::Author,
         bio: "Staff Writer exploring headless architectures and edge publishing.",
     })

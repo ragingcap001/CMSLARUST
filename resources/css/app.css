@@ -13,13 +13,81 @@
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
     --font-serif: 'Instrument Serif', Georgia, Cambria, 'Times New Roman', Times, serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Japanese traditional colours (和色) — warm editorial palette */
+    --color-paper: #f6f1e4; /* 生成 kinari */
+    --color-paper-deep: #ebe3d0; /* 紺鼠 tinted paper */
+    --color-ink: #1d1a16; /* 墨 sumi */
+    --color-ink-soft: #5b5145; /* 胡桃 kurumi */
+    --color-espresso: #241d16; /* 茶 cha */
+    --color-espresso-soft: #322821;
+    --color-ember: #eb6101; /* 朱色 shu-iro */
+    --color-ember-soft: #f7e3d1;
+    --color-yamabuki: #e0a33c; /* 山吹 yamabuki */
+    --color-yamabuki-soft: #f8ecd6;
+    --color-kikyo: #4a6b8c; /* 菊色 draft blue */
+    --color-sakura: #f2e1e2; /* 薄紅 */
+    --color-suo: #8e354a; /* 蘇芳 suō */
+    --color-moegi: #e9f0dd; /* 萌黄 */
+    --color-moegi-deep: #4f6b3e;
+    --color-yamabuki-deep: #8a5f14;
+    --color-kikyo-deep: #3f5f80;
+    --color-card: #fffdf8; /* 白練 shironeri */
+
+    /* Sharp editorial geometry: no rounded corners anywhere except true circles */
+    --radius: 0;
+    --radius-xs: 0;
+    --radius-sm: 0;
+    --radius-md: 0;
+    --radius-lg: 0;
+    --radius-xl: 0;
+    --radius-2xl: 0;
+    --radius-3xl: 0;
+    --radius-4xl: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+}
+
+/* Warm paper texture shared by both surfaces */
+.cms-paper {
+    background-color: var(--color-paper);
+    background-image: radial-gradient(circle at 1px 1px, rgb(28 23 18 / 0.045) 1px, transparent 0);
+    background-size: 22px 22px;
+}
+
+.cms-display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+}
+
+/* Solid-color print-style offset shadow (no blur, no gradient) */
+.cms-hard {
+    box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+.cms-hard-shu {
+    box-shadow: 4px 4px 0 var(--color-ember);
 }
 
 /* Editorial Markdown Prose Styling */
 .cms-prose {
-    color: #27272a;
-    line-height: 1.8;
-    font-size: 1.0625rem;
+    color: var(--color-ink-soft);
+    line-height: 1.85;
+    font-size: 1.125rem;
+}
+
+/* Editorial drop cap on the opening paragraph */
+.cms-prose > p:first-of-type::first-letter {
+    float: left;
+    padding-right: 0.55rem;
+    padding-top: 0.3rem;
+    font-family: var(--font-serif);
+    font-size: 4.4rem;
+    line-height: 0.78;
+    color: var(--cms-accent, #eb6101);
 }
 
 .cms-prose > * + * {
@@ -30,11 +98,12 @@
 .cms-prose h2,
 .cms-prose h3,
 .cms-prose h4 {
-    color: #09090b;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.28;
-    margin-top: 2.25rem;
+    font-family: var(--font-serif);
+    color: var(--color-ink);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin-top: 2.5rem;
 }
 
 .cms-prose h1 {
@@ -42,18 +111,19 @@
 }
 
 .cms-prose h2 {
-    font-size: 1.55rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 1px solid #e4e4e7;
+    font-size: 1.85rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-paper-deep);
 }
 
 .cms-prose h3 {
-    font-size: 1.25rem;
+    font-size: 1.4rem;
 }
 
 .cms-prose a {
-    color: var(--cms-accent, #e11d48);
+    color: var(--cms-accent, #eb6101);
     text-decoration: underline;
+    text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     font-weight: 500;
 }
@@ -77,24 +147,26 @@
 }
 
 .cms-prose blockquote {
-    border-left: 3px solid var(--cms-accent, #e11d48);
+    border-left: 3px solid var(--cms-accent, #eb6101);
     padding-left: 1.15rem;
-    color: #52525b;
+    color: var(--color-ink-soft);
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
     font-style: italic;
 }
 
 .cms-prose code {
     font-family: var(--font-mono);
     font-size: 0.875em;
-    background-color: #f4f4f5;
-    color: #18181b;
+    background-color: var(--color-paper-deep);
+    color: var(--color-ink);
     padding: 0.15rem 0.375rem;
     border-radius: 0.375rem;
 }
 
 .cms-prose pre {
-    background-color: #09090b;
-    color: #f4f4f5;
+    background-color: var(--color-espresso);
+    color: #f6f0e5;
     padding: 1.125rem 1.25rem;
     border-radius: 0.75rem;
     overflow-x: auto;
@@ -116,19 +188,19 @@
 
 .cms-prose th,
 .cms-prose td {
-    border: 1px solid #e4e4e7;
+    border: 1px solid var(--color-paper-deep);
     padding: 0.625rem 0.875rem;
     text-align: left;
 }
 
 .cms-prose th {
-    background-color: #fafafa;
+    background-color: rgb(255 255 255 / 0.6);
     font-weight: 600;
 }
 
 .cms-prose hr {
     border: 0;
-    border-top: 1px solid #e4e4e7;
+    border-top: 1px solid var(--color-paper-deep);
     margin: 2.25rem 0;
 }
 

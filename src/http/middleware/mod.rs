@@ -24,10 +24,7 @@ pub async fn share_cms_context(request: Request, next: Next) -> laravel::Result<
         .await
         .unwrap_or_default();
 
-    let pending_comments_count = if current_user
-        .as_ref()
-        .is_some_and(User::is_editor_or_admin)
-    {
+    let pending_comments_count = if current_user.as_ref().is_some_and(User::is_editor_or_admin) {
         Comment::query()
             .filter(Comment::status.eq(CommentStatus::Pending))
             .count()

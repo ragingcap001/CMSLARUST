@@ -89,9 +89,47 @@ function bindMarkdownStats(): void {
     renderStats();
 }
 
+function bindProfileMenus(): void {
+    const menus = document.querySelectorAll<HTMLElement>('[data-profile-menu]');
+
+    menus.forEach((menu) => {
+        const toggle = menu.querySelector<HTMLButtonElement>('[data-profile-toggle]');
+        const panel = menu.querySelector<HTMLElement>('[data-profile-panel]');
+
+        if (!toggle || !panel) {
+            return;
+        }
+
+        const close = (): void => {
+            panel.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+        };
+
+        toggle.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const isOpen = !panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', isOpen);
+            toggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!menu.contains(event.target as Node)) {
+                close();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                close();
+            }
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     bindSlugGenerators();
     bindCopyButtons();
     bindConfirmForms();
     bindMarkdownStats();
+    bindProfileMenus();
 });

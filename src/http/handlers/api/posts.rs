@@ -106,19 +106,14 @@ impl ApiPostResource {
     }
 }
 
-pub async fn index(
-    Query(filters): Query<ApiPostFilters>,
-) -> laravel::Result<Json<Paginator<ApiPostResource>>> {
-    let mut query = Post::query()
-        .filter(Post::is_live())
-        .with((Post::author, Post::category, Post::featured_media, Post::tags));
+pub async fn index(Query(filters): Query<ApiPostFilters>) -> laravel::Result<Json<Paginator<ApiPostResource>>> {
+    let mut query =
+        Post::query()
+            .filter(Post::is_live())
+            .with((Post::author, Post::category, Post::featured_media, Post::tags));
 
     if let Some(ref term) = filters.q {
-        query = query.filter(
-            Post::title.contains(term)
-                | Post::excerpt.contains(term)
-                | Post::body.contains(term),
-        );
+        query = query.filter(Post::title.contains(term) | Post::excerpt.contains(term) | Post::body.contains(term));
     }
 
     if let Some(ref category_slug) = filters.category {
@@ -168,19 +163,10 @@ pub async fn store(
     ensure_write_token(payload.request()).await?;
     user.authorize(PostPolicy::create, ()).await?;
 
-    let slug = actions::slugs::unique_post_slug(
-        payload.slug.as_deref().unwrap_or(""),
-        &payload.title,
-        None,
-    )
-    .await?;
+    let slug = actions::slugs::unique_post_slug(payload.slug.as_deref().unwrap_or(""), &payload.title, None).await?;
 
     let published_at = match payload.status {
-        PostStatus::Published => Some(
-            payload
-                .published_at
-                .unwrap_or_else(|| laravel::now().timestamp()),
-        ),
+        PostStatus::Published => Some(payload.published_at.unwrap_or_else(|| laravel::now().timestamp())),
         _ => payload.published_at,
     };
 
@@ -224,7 +210,6 @@ pub async fn update(
 
     let was_published = post.status == PostStatus::Published;
     let (form, _) = payload.into_parts();
-
     update!(post { ..form }).await?;
 
     if post.status == PostStatus::Published && post.published_at.is_none() {

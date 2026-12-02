@@ -1,81 +1,81 @@
 {% macro flash_banner() -%}
     {% if session("status") %}
-        <div class="mb-6 flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 text-sm font-medium text-emerald-900 shadow-xs">
-            <div class="flex items-center gap-2.5">
-                <span class="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
-                <span>{{ session("status") }}</span>
-            </div>
+        <div class="mb-6 flex items-center gap-3 border-l-4 border-ember border-ink/15 bg-card px-4 py-3 text-sm font-medium text-ink shadow-[4px_4px_0_var(--color-ink)]">
+            <i class="ri-checkbox-circle-line text-lg text-ember" aria-hidden="true"></i>
+            <span>{{ session("status") }}</span>
         </div>
     {% endif %}
 {%- endmacro %}
 
 {% macro post_status_badge(status) -%}
     {% if status == "published" %}
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Published
+        <span class="inline-flex items-center gap-1.5 border border-moegi-deep/40 bg-moegi px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-moegi-deep uppercase">
+            <span class="h-1.5 w-1.5 bg-moegi-deep"></span>Published
         </span>
     {% elif status == "scheduled" %}
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/20">
-            <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>Scheduled
+        <span class="inline-flex items-center gap-1.5 border border-yamabuki-deep/40 bg-yamabuki-soft px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-yamabuki-deep uppercase">
+            <span class="h-1.5 w-1.5 bg-yamabuki-deep"></span>Scheduled
         </span>
     {% elif status == "archived" %}
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 ring-1 ring-inset ring-zinc-500/20">
+        <span class="inline-flex items-center border border-ink/20 bg-paper-deep px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-ink-soft uppercase">
             Archived
         </span>
     {% else %}
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700 ring-1 ring-inset ring-sky-600/20">
-            Draft
+        <span class="inline-flex items-center gap-1.5 border border-kikyo-deep/40 bg-[#e9eef4] px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-kikyo-deep uppercase">
+            <span class="h-1.5 w-1.5 bg-kikyo-deep"></span>Draft
         </span>
     {% endif %}
 {%- endmacro %}
 
 {% macro comment_status_badge(status) -%}
     {% if status == "approved" %}
-        <span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">Approved</span>
+        <span class="inline-flex items-center border border-moegi-deep/40 bg-moegi px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-moegi-deep uppercase">Approved</span>
     {% elif status == "spam" %}
-        <span class="inline-flex items-center rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700 ring-1 ring-inset ring-rose-600/20">Spam</span>
+        <span class="inline-flex items-center border border-suo/40 bg-sakura px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-suo uppercase">Spam</span>
     {% else %}
-        <span class="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/20">Pending</span>
+        <span class="inline-flex items-center border border-yamabuki-deep/40 bg-yamabuki-soft px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-yamabuki-deep uppercase">Pending</span>
     {% endif %}
 {%- endmacro %}
 
 {% macro role_badge(role) -%}
     {% if role == "admin" %}
-        <span class="inline-flex items-center rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700 ring-1 ring-inset ring-rose-600/20">Admin</span>
+        <span class="inline-flex items-center border border-ember/40 bg-ember-soft px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-ember uppercase">Admin</span>
     {% elif role == "editor" %}
-        <span class="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-600/20">Editor</span>
+        <span class="inline-flex items-center border border-ink/20 bg-paper-deep px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-ink-soft uppercase">Editor</span>
     {% elif role == "author" %}
-        <span class="inline-flex items-center rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-700 ring-1 ring-inset ring-sky-600/20">Author</span>
+        <span class="inline-flex items-center border border-yamabuki-deep/40 bg-yamabuki-soft px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-yamabuki-deep uppercase">Author</span>
     {% else %}
-        <span class="inline-flex items-center rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700 ring-1 ring-inset ring-zinc-500/20">Reader</span>
+        <span class="inline-flex items-center border border-ink/15 bg-card px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-ink-soft uppercase">Reader</span>
     {% endif %}
 {%- endmacro %}
 
 {% macro field_error(field) -%}
     {% if error(field) %}
-        <p class="mt-1.5 text-xs font-medium text-rose-600">{{ error(field) }}</p>
+        <p class="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-suo">
+            <i class="ri-error-warning-line" aria-hidden="true"></i>{{ error(field) }}
+        </p>
     {% endif %}
 {%- endmacro %}
 
 {% macro pagination(paginator) -%}
     {% if paginator.last_page > 1 %}
-        <nav class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200 pt-6" aria-label="Pagination">
-            <p class="text-sm text-zinc-500">
-                Showing <span class="font-medium text-zinc-900">{{ paginator.from|default(0) }}</span>–<span class="font-medium text-zinc-900">{{ paginator.to|default(0) }}</span>
-                of <span class="font-medium text-zinc-900">{{ paginator.total }}</span>
+        <nav class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t-2 border-ink pt-6" aria-label="Pagination">
+            <p class="font-mono text-[10px] tracking-[0.15em] text-ink-soft uppercase">
+                Showing <span class="font-sans text-xs font-bold text-ink">{{ paginator.from|default(0) }}</span>–<span class="font-sans text-xs font-bold text-ink">{{ paginator.to|default(0) }}</span>
+                of <span class="font-sans text-xs font-bold text-ink">{{ paginator.total }}</span>
             </p>
             <div class="flex items-center gap-2">
                 {% if paginator.prev_page_url %}
-                    <a href="{{ paginator.prev_page_url }}" class="rounded-lg border border-zinc-200 bg-white px-3.5 py-1.5 text-sm font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-50">
-                        &larr; Previous
+                    <a href="{{ paginator.prev_page_url }}" class="inline-flex items-center gap-1.5 border border-ink bg-card px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider uppercase transition hover:bg-ink hover:text-paper">
+                        <i class="ri-arrow-left-line" aria-hidden="true"></i> Prev
                     </a>
                 {% endif %}
-                <span class="px-2 text-xs font-medium text-zinc-500">
-                    Page {{ paginator.current_page }} of {{ paginator.last_page }}
+                <span class="px-2 font-mono text-[10px] tracking-wider text-ink-soft uppercase">
+                    Page {{ paginator.current_page }} / {{ paginator.last_page }}
                 </span>
                 {% if paginator.next_page_url %}
-                    <a href="{{ paginator.next_page_url }}" class="rounded-lg border border-zinc-200 bg-white px-3.5 py-1.5 text-sm font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-50">
-                        Next &rarr;
+                    <a href="{{ paginator.next_page_url }}" class="inline-flex items-center gap-1.5 border border-ink bg-card px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider uppercase transition hover:bg-ink hover:text-paper">
+                        Next <i class="ri-arrow-right-line" aria-hidden="true"></i>
                     </a>
                 {% endif %}
             </div>

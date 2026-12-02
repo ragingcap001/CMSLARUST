@@ -2,10 +2,19 @@
 {% import "components.ui" as ui %}
 
 {% block content %}
-    <div class="mx-auto max-w-md">
-        <div class="rounded-2xl border border-zinc-200 bg-white p-8 shadow-xs">
-            <h1 class="text-2xl font-bold tracking-tight text-zinc-950">Create an account</h1>
-            <p class="mt-1.5 text-sm text-zinc-500">
+    <div class="mx-auto max-w-md py-6">
+        <div class="border-2 border-ink bg-card shadow-[8px_8px_0_var(--color-ink)]">
+            <div class="flex items-center gap-3 border-b-2 border-ink bg-espresso px-8 py-6 text-paper">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center bg-ember text-paper">
+                    <i class="ri-user-add-line text-lg" aria-hidden="true"></i>
+                </span>
+                <div>
+                    <p class="font-mono text-[9px] font-semibold tracking-[0.22em] text-yamabuki uppercase">Membership</p>
+                    <h1 class="cms-display mt-1 text-3xl leading-none text-paper">Create an account</h1>
+                </div>
+            </div>
+
+            <p class="border-b border-ink/10 px-8 pt-5 text-sm text-ink-soft/70">
                 {% if is_first_user %}
                     First user setup: this account will automatically receive Administrator access.
                 {% else %}
@@ -13,11 +22,13 @@
                 {% endif %}
             </p>
 
-            <form method="POST" action="{{ route('auth::register') }}" class="mt-6 space-y-4">
+            <form method="POST" action="{{ route('auth::register') }}" class="space-y-4 px-8 py-6">
                 {{ csrf_field() }}
 
                 <div>
-                    <label for="name" class="block text-xs font-semibold text-zinc-700">Full name</label>
+                    <label for="name" class="flex items-center gap-1.5 text-xs font-semibold text-ink-soft">
+                        <i class="ri-user-line" aria-hidden="true"></i> Full name
+                    </label>
                     <input
                         id="name"
                         name="name"
@@ -25,57 +36,63 @@
                         required
                         autofocus
                         value="{{ old('name') }}"
-                        class="mt-1 w-full rounded-lg border border-zinc-200 px-3.5 py-2 text-sm focus:border-zinc-400 focus:outline-none"
+                        class="mt-1 w-full border border-ink/20 bg-paper px-3.5 py-2 text-sm text-ink focus:border-ink focus:shadow-[3px_3px_0_var(--color-ink)] focus:outline-none"
                     >
                     {{ ui.field_error("name") }}
                 </div>
 
                 <div>
-                    <label for="email" class="block text-xs font-semibold text-zinc-700">Email address</label>
+                    <label for="email" class="flex items-center gap-1.5 text-xs font-semibold text-ink-soft">
+                        <i class="ri-mail-line" aria-hidden="true"></i> Email address
+                    </label>
                     <input
                         id="email"
                         name="email"
                         type="email"
                         required
                         value="{{ old('email') }}"
-                        class="mt-1 w-full rounded-lg border border-zinc-200 px-3.5 py-2 text-sm focus:border-zinc-400 focus:outline-none"
+                        class="mt-1 w-full border border-ink/20 bg-paper px-3.5 py-2 text-sm text-ink focus:border-ink focus:shadow-[3px_3px_0_var(--color-ink)] focus:outline-none"
                     >
                     {{ ui.field_error("email") }}
                 </div>
 
                 <div>
-                    <label for="password" class="block text-xs font-semibold text-zinc-700">Password</label>
+                    <label for="password" class="flex items-center gap-1.5 text-xs font-semibold text-ink-soft">
+                        <i class="ri-lock-password-line" aria-hidden="true"></i> Password
+                    </label>
                     <input
                         id="password"
                         name="password"
                         type="password"
                         required
                         minlength="8"
-                        class="mt-1 w-full rounded-lg border border-zinc-200 px-3.5 py-2 text-sm focus:border-zinc-400 focus:outline-none"
+                        class="mt-1 w-full border border-ink/20 bg-paper px-3.5 py-2 text-sm text-ink focus:border-ink focus:shadow-[3px_3px_0_var(--color-ink)] focus:outline-none"
                     >
                     {{ ui.field_error("password") }}
                 </div>
 
                 <div>
-                    <label for="password_confirmation" class="block text-xs font-semibold text-zinc-700">Confirm password</label>
+                    <label for="password_confirmation" class="flex items-center gap-1.5 text-xs font-semibold text-ink-soft">
+                        <i class="ri-lock-password-line" aria-hidden="true"></i> Confirm password
+                    </label>
                     <input
                         id="password_confirmation"
                         name="password_confirmation"
                         type="password"
                         required
                         minlength="8"
-                        class="mt-1 w-full rounded-lg border border-zinc-200 px-3.5 py-2 text-sm focus:border-zinc-400 focus:outline-none"
+                        class="mt-1 w-full border border-ink/20 bg-paper px-3.5 py-2 text-sm text-ink focus:border-ink focus:shadow-[3px_3px_0_var(--color-ink)] focus:outline-none"
                     >
                 </div>
 
-                <button type="submit" class="w-full rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800">
-                    Create account
+                <button type="submit" class="flex w-full items-center justify-center gap-2 bg-ember px-4 py-2.5 font-mono text-[11px] font-semibold tracking-[0.18em] text-white uppercase transition hover:bg-ink">
+                    Create account <i class="ri-arrow-right-line" aria-hidden="true"></i>
                 </button>
             </form>
 
-            <p class="mt-6 text-center text-xs text-zinc-500">
+            <p class="flex items-center justify-center gap-1.5 border-t border-ink/10 px-8 py-5 text-xs text-ink-soft/65">
                 Already registered?
-                <a href="{{ route('auth::create') }}" class="font-semibold text-rose-600 hover:underline">Sign in</a>
+                <a href="{{ route('auth::create') }}" class="font-semibold text-ember hover:underline">Sign in</a>
             </p>
         </div>
     </div>

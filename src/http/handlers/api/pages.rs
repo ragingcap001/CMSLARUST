@@ -103,15 +103,9 @@ pub async fn store(
     ensure_write_token(payload.request()).await?;
     user.authorize(PagePolicy::create, ()).await?;
 
-    let slug = actions::slugs::unique_page_slug(
-        payload.slug.as_deref().unwrap_or(""),
-        &payload.title,
-        None,
-    )
-    .await?;
+    let slug = actions::slugs::unique_page_slug(payload.slug.as_deref().unwrap_or(""), &payload.title, None).await?;
 
-    let published_at =
-        (payload.status == PageStatus::Published).then(|| laravel::now().timestamp());
+    let published_at = (payload.status == PageStatus::Published).then(|| laravel::now().timestamp());
 
     let mut page = create!(CmsPage {
         author: &user,
@@ -148,7 +142,6 @@ pub async fn update(
 
     let was_published = cms_page.status == PageStatus::Published;
     let (form, _) = payload.into_parts();
-
     update!(cms_page { ..form }).await?;
 
     if cms_page.status == PageStatus::Published && cms_page.published_at.is_none() {

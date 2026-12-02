@@ -15,9 +15,9 @@
         {% endif %}
 
         <div class="space-y-6 lg:col-span-8">
-            <div class="rounded-2xl border border-zinc-200 bg-white p-6 space-y-5">
+            <div class="rounded-2xl border border-ink/15 bg-card p-6 space-y-5">
                 <div>
-                    <label for="title" class="block text-xs font-semibold text-zinc-700">Page Title</label>
+                    <label for="title" class="block text-xs font-semibold text-ink-soft">Page Title</label>
                     <input
                         id="title"
                         name="title"
@@ -25,43 +25,43 @@
                         required
                         data-slug-source
                         value="{{ old('title', page.title if page else '') }}"
-                        class="mt-1 w-full rounded-lg border border-zinc-200 px-3.5 py-2.5 text-base font-semibold text-zinc-950 focus:border-zinc-400 focus:outline-none"
+                        class="mt-1 w-full rounded-lg border border-ink/15 px-3.5 py-2.5 text-base font-semibold text-ink focus:border-ink focus:outline-none"
                     >
                     {{ ui.field_error("title") }}
                 </div>
 
                 <div>
-                    <label for="slug" class="block text-xs font-semibold text-zinc-700">Slug</label>
-                    <div class="mt-1 flex items-center rounded-lg border border-zinc-200 bg-zinc-50 px-3">
-                        <span class="font-mono text-xs text-zinc-400">/pages/</span>
+                    <label for="slug" class="block text-xs font-semibold text-ink-soft">Slug</label>
+                    <div class="mt-1 flex items-center rounded-lg border border-ink/15 bg-paper px-3">
+                        <span class="font-mono text-xs text-ink-soft/50">/pages/</span>
                         <input
                             id="slug"
                             name="slug"
                             type="text"
                             data-slug-target
                             value="{{ old('slug', page.slug if page else '') }}"
-                            class="w-full bg-transparent py-2 pl-1 font-mono text-xs text-zinc-800 focus:outline-none"
+                            class="w-full bg-transparent py-2 pl-1 font-mono text-xs text-ink-soft focus:outline-none"
                         >
                     </div>
                     {{ ui.field_error("slug") }}
                 </div>
 
                 <div>
-                    <label for="summary" class="block text-xs font-semibold text-zinc-700">Subtitle / Summary</label>
+                    <label for="summary" class="block text-xs font-semibold text-ink-soft">Subtitle / Summary</label>
                     <input
                         id="summary"
                         name="summary"
                         type="text"
                         value="{{ old('summary', page.summary if page and page.summary else '') }}"
-                        class="mt-1 w-full rounded-lg border border-zinc-200 px-3.5 py-2 text-sm focus:border-zinc-400 focus:outline-none"
+                        class="mt-1 w-full rounded-lg border border-ink/15 px-3.5 py-2 text-sm focus:border-ink focus:outline-none"
                     >
                     {{ ui.field_error("summary") }}
                 </div>
 
                 <div>
                     <div class="flex items-center justify-between">
-                        <label for="body" class="block text-xs font-semibold text-zinc-700">Markdown Content</label>
-                        <span data-markdown-stats class="font-mono text-[11px] text-zinc-400">0 words</span>
+                        <label for="body" class="block text-xs font-semibold text-ink-soft">Markdown Content</label>
+                        <span data-markdown-stats class="font-mono text-[11px] text-ink-soft/50">0 words</span>
                     </div>
                     <textarea
                         id="body"
@@ -69,7 +69,7 @@
                         rows="16"
                         required
                         data-markdown-editor
-                        class="mt-1.5 w-full rounded-xl border border-zinc-200 px-4 py-3 font-mono text-sm leading-relaxed text-zinc-900 focus:border-zinc-400 focus:outline-none"
+                        class="mt-1.5 w-full rounded-xl border border-ink/15 px-4 py-3 font-mono text-sm leading-relaxed text-ink focus:border-ink focus:outline-none"
                     >{{ old('body', page.body if page else '') }}</textarea>
                     {{ ui.field_error("body") }}
                 </div>
@@ -77,13 +77,13 @@
         </div>
 
         <div class="space-y-6 lg:col-span-4">
-            <div class="rounded-2xl border border-zinc-200 bg-white p-6 space-y-4">
-                <h2 class="text-sm font-bold text-zinc-950">Layout &amp; Navigation</h2>
+            <div class="rounded-2xl border border-ink/15 bg-card p-6 space-y-4">
+                <h2 class="text-sm font-bold text-ink">Layout &amp; Navigation</h2>
 
                 {% set current_status = old('status', page.status if page else 'draft') %}
                 <div>
-                    <label for="status" class="block text-xs font-semibold text-zinc-700">Status</label>
-                    <select id="status" name="status" class="mt-1 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm">
+                    <label for="status" class="block text-xs font-semibold text-ink-soft">Status</label>
+                    <select id="status" name="status" class="mt-1 w-full rounded-lg border border-ink/15 bg-card px-3 py-2 text-sm">
                         <option value="draft" {{ "selected" if current_status == "draft" }}>Draft</option>
                         <option value="published" {{ "selected" if current_status == "published" }}>Published</option>
                         <option value="archived" {{ "selected" if current_status == "archived" }}>Archived</option>
@@ -92,59 +92,59 @@
 
                 {% set current_template = old('template', page.template if page else 'default') %}
                 <div>
-                    <label for="template" class="block text-xs font-semibold text-zinc-700">Page Template</label>
-                    <select id="template" name="template" class="mt-1 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm">
+                    <label for="template" class="block text-xs font-semibold text-ink-soft">Page Template</label>
+                    <select id="template" name="template" class="mt-1 w-full rounded-lg border border-ink/15 bg-card px-3 py-2 text-sm">
                         <option value="default" {{ "selected" if current_template == "default" }}>Default Reading Width</option>
                         <option value="landing" {{ "selected" if current_template == "landing" }}>Centered Landing Hero</option>
                         <option value="full_width" {{ "selected" if current_template == "full_width" }}>Wide Documentation</option>
                     </select>
                 </div>
 
-                <label class="flex items-center gap-2.5 text-xs font-medium text-zinc-700">
+                <label class="flex items-center gap-2.5 text-xs font-medium text-ink-soft">
                     <input
                         type="checkbox"
                         name="show_in_nav"
                         value="true"
                         {{ "checked" if (page and page.show_in_nav) }}
-                        class="rounded border-zinc-300"
+                        class="rounded border-ink/25"
                     >
                     <span>Show link in site header navigation</span>
                 </label>
 
                 <div>
-                    <label for="nav_order" class="block text-xs font-semibold text-zinc-700">Navigation Sort Order</label>
+                    <label for="nav_order" class="block text-xs font-semibold text-ink-soft">Navigation Sort Order</label>
                     <input
                         id="nav_order"
                         name="nav_order"
                         type="number"
                         value="{{ old('nav_order', page.nav_order if page else 0) }}"
-                        class="mt-1 w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm"
+                        class="mt-1 w-full rounded-lg border border-ink/15 px-3 py-2 text-sm"
                     >
                 </div>
 
                 <div>
-                    <label for="seo_title" class="block text-xs font-semibold text-zinc-700">SEO Title Override</label>
+                    <label for="seo_title" class="block text-xs font-semibold text-ink-soft">SEO Title Override</label>
                     <input
                         id="seo_title"
                         name="seo_title"
                         type="text"
                         value="{{ old('seo_title', page.seo_title if page and page.seo_title else '') }}"
-                        class="mt-1 w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm"
+                        class="mt-1 w-full rounded-lg border border-ink/15 px-3 py-2 text-sm"
                     >
                 </div>
 
                 <div>
-                    <label for="seo_description" class="block text-xs font-semibold text-zinc-700">SEO Description Override</label>
+                    <label for="seo_description" class="block text-xs font-semibold text-ink-soft">SEO Description Override</label>
                     <input
                         id="seo_description"
                         name="seo_description"
                         type="text"
                         value="{{ old('seo_description', page.seo_description if page and page.seo_description else '') }}"
-                        class="mt-1 w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm"
+                        class="mt-1 w-full rounded-lg border border-ink/15 px-3 py-2 text-sm"
                     >
                 </div>
 
-                <button type="submit" class="w-full rounded-xl bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-zinc-800">
+                <button type="submit" class="w-full rounded-xl bg-ink px-4 py-2.5 text-xs font-semibold text-white hover:bg-ember">
                     {{ "Update Page" if page else "Create Page" }}
                 </button>
             </div>

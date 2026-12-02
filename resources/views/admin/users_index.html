@@ -4,9 +4,9 @@
 {% block page_title %}Team &amp; Roles{% endblock %}
 
 {% block content %}
-    <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
-        <table class="min-w-full divide-y divide-zinc-200 text-sm">
-            <thead class="bg-zinc-50 text-left text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+    <div class="overflow-hidden rounded-2xl border border-ink/15 bg-card">
+        <table class="min-w-full divide-y divide-ink/15 text-sm">
+            <thead class="bg-paper text-left text-xs font-semibold tracking-wider text-ink-soft/70 uppercase">
                 <tr>
                     <th class="px-6 py-3.5">Member</th>
                     <th class="px-4 py-3.5">Role</th>
@@ -14,15 +14,15 @@
                     <th class="px-6 py-3.5 text-right">Role Assignment</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-zinc-100">
+            <tbody class="divide-y divide-ink/10">
                 {% for member in users %}
-                    <tr class="hover:bg-zinc-50/70">
+                    <tr class="hover:bg-paper/70">
                         <td class="px-6 py-4">
-                            <p class="font-semibold text-zinc-950">{{ member.name }}</p>
-                            <p class="text-xs text-zinc-500">{{ member.email }}</p>
+                            <p class="font-semibold text-ink">{{ member.name }}</p>
+                            <p class="text-xs text-ink-soft/70">{{ member.email }}</p>
                         </td>
                         <td class="px-4 py-4">{{ ui.role_badge(member.role) }}</td>
-                        <td class="px-4 py-4 text-xs text-zinc-600">
+                        <td class="px-4 py-4 text-xs text-ink-soft/85">
                             {{ member.posts_count|default(0) }} posts &middot; {{ member.pages_count|default(0) }} pages
                         </td>
                         <td class="px-6 py-4">
@@ -30,13 +30,13 @@
                                 <form method="POST" action="{{ route('admin::users::update', member) }}" class="flex items-center gap-2">
                                     {{ csrf_field() }}
                                     <input type="hidden" name="_method" value="PATCH">
-                                    <select name="role" class="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-xs">
+                                    <select name="role" class="rounded-lg border border-ink/15 bg-card px-2.5 py-1 text-xs">
                                         <option value="admin" {{ "selected" if member.role == "admin" }}>Administrator</option>
                                         <option value="editor" {{ "selected" if member.role == "editor" }}>Editor</option>
                                         <option value="author" {{ "selected" if member.role == "author" }}>Author</option>
                                         <option value="reader" {{ "selected" if member.role == "reader" }}>Reader</option>
                                     </select>
-                                    <button type="submit" class="rounded-lg bg-zinc-900 px-3 py-1 text-xs font-semibold text-white hover:bg-zinc-800">
+                                    <button type="submit" class="rounded-lg bg-ink px-3 py-1 text-xs font-semibold text-white hover:bg-ember">
                                         Save
                                     </button>
                                 </form>
@@ -45,7 +45,7 @@
                                     <form method="POST" action="{{ route('admin::users::destroy', member) }}" data-confirm="Delete user '{{ member.name }}'?">
                                         {{ csrf_field() }}
                                         <input type="hidden" name="_method" value="DELETE">
-                                        <button type="submit" class="rounded-lg border border-rose-200 px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50">
+                                        <button type="submit" class="rounded-lg border border-suo/40 px-2.5 py-1 text-xs font-medium text-suo hover:bg-sakura">
                                             Remove
                                         </button>
                                     </form>
