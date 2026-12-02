@@ -1,5 +1,6 @@
 use laravel::auth::{Access, policy};
 use laravel::model::{BelongsTo, Faker, IntoCreate, create, factory, model};
+use laravel::prelude::Str;
 use laravel::time::Timestamp;
 
 use crate::models::User;

@@ -147,7 +147,7 @@ pub async fn update(
     user.authorize(PagePolicy::update, &cms_page).await?;
 
     let was_published = cms_page.status == PageStatus::Published;
-    let form = payload.into_inner();
+    let (form, _) = payload.into_parts();
 
     update!(cms_page { ..form }).await?;
 
