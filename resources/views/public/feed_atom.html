@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <title>{{ site.site_title }}</title>
+    <subtitle>{{ site.site_description }}</subtitle>
+    <link href="{{ feed_url }}" rel="self" type="application/atom+xml"/>
+    <link href="{{ home_url }}" rel="alternate" type="text/html"/>
+    <id>{{ home_url }}</id>
+    <updated>{{ updated_at }}</updated>
+    {% for post in posts %}
+    <entry>
+        <title>{{ post.title }}</title>
+        <link href="{{ post.url }}" rel="alternate" type="text/html"/>
+        <id>{{ post.url }}</id>
+        <updated>{{ post.published_at }}</updated>
+        <author>
+            <name>{{ post.author_name }}</name>
+        </author>
+        <summary>{{ post.summary }}</summary>
+        <content type="html">{{ post.content_html|escape }}</content>
+    </entry>
+    {% endfor %}
+</feed>

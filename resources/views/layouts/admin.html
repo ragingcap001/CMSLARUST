@@ -1,0 +1,117 @@
+{% import "components.ui" as ui %}
+<!DOCTYPE html>
+<html lang="en" class="h-full antialiased">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{ head() }}
+    {{ vite("resources/css/app.css") }}
+    {{ vite("resources/js/app.ts") }}
+</head>
+<body class="min-h-full bg-zinc-100 text-zinc-900">
+    <div class="flex min-h-screen flex-col lg:flex-row">
+        <!-- Studio Sidebar -->
+        <aside class="w-full shrink-0 border-b border-zinc-800 bg-zinc-950 text-zinc-300 lg:w-64 lg:border-r lg:border-b-0">
+            <div class="flex items-center justify-between px-5 py-5">
+                <a href="{{ route('admin::dashboard::show') }}" class="flex items-center gap-2.5">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-600 font-mono text-xs font-bold text-white">
+                        CR
+                    </span>
+                    <div>
+                        <span class="block text-sm font-bold tracking-tight text-white">Editorial Studio</span>
+                        <span class="block text-[11px] text-zinc-400">{{ site.site_title if site is defined else "CMSLARUST" }}</span>
+                    </div>
+                </a>
+                <a href="{{ route('public::home::show') }}" target="_blank" class="rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-[11px] font-medium text-zinc-300 hover:border-zinc-700 hover:text-white">
+                    Live Site &nearr;
+                </a>
+            </div>
+
+            <nav class="space-y-6 px-3 pb-6 text-sm">
+                <div>
+                    <p class="px-2.5 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase">Content</p>
+                    <div class="mt-2 space-y-1">
+                        <a href="{{ route('admin::dashboard::show') }}" class="flex items-center justify-between rounded-lg px-2.5 py-2 font-medium {{ 'bg-zinc-800/90 text-white' if current_path == '/admin' else 'text-zinc-400 hover:bg-zinc-900 hover:text-white' }}">
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="{{ route('admin::posts::index') }}" class="flex items-center justify-between rounded-lg px-2.5 py-2 font-medium {{ 'bg-zinc-800/90 text-white' if '/admin/posts' in current_path else 'text-zinc-400 hover:bg-zinc-900 hover:text-white' }}">
+                            <span>Posts</span>
+                        </a>
+                        {% if current_user and current_user.role in ["admin", "editor"] %}
+                            <a href="{{ route('admin::pages::index') }}" class="flex items-center justify-between rounded-lg px-2.5 py-2 font-medium {{ 'bg-zinc-800/90 text-white' if '/admin/pages' in current_path else 'text-zinc-400 hover:bg-zinc-900 hover:text-white' }}">
+                                <span>Static Pages</span>
+                            </a>
+                            <a href="{{ route('admin::categories::index') }}" class="flex items-center justify-between rounded-lg px-2.5 py-2 font-medium {{ 'bg-zinc-800/90 text-white' if '/admin/categories' in current_path else 'text-zinc-400 hover:bg-zinc-900 hover:text-white' }}">
+                                <span>Categories</span>
+                            </a>
+                            <a href="{{ route('admin::tags::index') }}" class="flex items-center justify-between rounded-lg px-2.5 py-2 font-medium {{ 'bg-zinc-800/90 text-white' if '/admin/tags' in current_path else 'text-zinc-400 hover:bg-zinc-900 hover:text-white' }}">
+                                <span>Tags</span>
+                            </a>
+                        {% endif %}
+                        <a href="{{ route('admin::media::index') }}" class="flex items-center justify-between rounded-lg px-2.5 py-2 font-medium {{ 'bg-zinc-800/90 text-white' if '/admin/media' in current_path else 'text-zinc-400 hover:bg-zinc-900 hover:text-white' }}">
+                            <span>Media Library</span>
+                        </a>
+                        {% if current_user and current_user.role in ["admin", "editor"] %}
+                            <a href="{{ route('admin::comments::index') }}" class="flex items-center justify-between rounded-lg px-2.5 py-2 font-medium {{ 'bg-zinc-800/90 text-white' if '/admin/comments' in current_path else 'text-zinc-400 hover:bg-zinc-900 hover:text-white' }}">
+                                <span>Comments</span>
+                                {% if pending_comments_count %}
+                                    <span class="rounded-full bg-amber-500/20 px-2 py-0.5 text-[11px] font-semibold text-amber-300">{{ pending_comments_count }}</span>
+                                {% endif %}
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div>
+                    <p class="px-2.5 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase">Headless &amp; System</p>
+                    <div class="mt-2 space-y-1">
+                        <a href="{{ route('admin::api_tokens::index') }}" class="flex items-center justify-between rounded-lg px-2.5 py-2 font-medium {{ 'bg-zinc-800/90 text-white' if '/admin/api-tokens' in current_path else 'text-zinc-400 hover:bg-zinc-900 hover:text-white' }}">
+                            <span>API Tokens</span>
+                        </a>
+                        {% if current_user and current_user.role == "admin" %}
+                            <a href="{{ route('admin::webhooks::index') }}" class="flex items-center justify-between rounded-lg px-2.5 py-2 font-medium {{ 'bg-zinc-800/90 text-white' if '/admin/webhooks' in current_path else 'text-zinc-400 hover:bg-zinc-900 hover:text-white' }}">
+                                <span>Webhooks</span>
+                            </a>
+                            <a href="{{ route('admin::users::index') }}" class="flex items-center justify-between rounded-lg px-2.5 py-2 font-medium {{ 'bg-zinc-800/90 text-white' if '/admin/users' in current_path else 'text-zinc-400 hover:bg-zinc-900 hover:text-white' }}">
+                                <span>Team &amp; Roles</span>
+                            </a>
+                            <a href="{{ route('admin::settings::edit') }}" class="flex items-center justify-between rounded-lg px-2.5 py-2 font-medium {{ 'bg-zinc-800/90 text-white' if '/admin/settings' in current_path else 'text-zinc-400 hover:bg-zinc-900 hover:text-white' }}">
+                                <span>Site Settings</span>
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Studio Workspace -->
+        <div class="flex flex-1 flex-col">
+            <header class="flex items-center justify-between border-b border-zinc-200 bg-white px-6 py-4">
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-zinc-950">{% block page_title %}Studio{% endblock %}</h1>
+                </div>
+
+                {% if current_user %}
+                    <div class="flex items-center gap-4">
+                        <div class="text-right">
+                            <p class="text-xs font-semibold text-zinc-900">{{ current_user.name }}</p>
+                            <p class="text-[11px] text-zinc-500 capitalize">{{ current_user.role }}</p>
+                        </div>
+                        <form method="POST" action="{{ route('auth::destroy') }}">
+                            {{ csrf_field() }}
+                            <button type="submit" class="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-100">
+                                Sign out
+                            </button>
+                        </form>
+                    </div>
+                {% endif %}
+            </header>
+
+            <main class="mx-auto w-full max-w-6xl flex-1 p-6 lg:p-8">
+                {{ ui.flash_banner() }}
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+</body>
+</html>

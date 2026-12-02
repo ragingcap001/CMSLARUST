@@ -1,0 +1,71 @@
+{% extends "layouts.admin" %}
+{% import "components.ui" as ui %}
+
+{% block page_title %}Static Pages{% endblock %}
+
+{% block content %}
+    <div class="mb-6 flex items-center justify-between">
+        <p class="text-sm text-zinc-600">Standalone pages (`/pages/{slug}`) with optional header navigation placement.</p>
+        <a href="{{ route('admin::pages::create') }}" class="rounded-xl bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800">
+            + New Page
+        </a>
+    </div>
+
+    <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
+        <table class="min-w-full divide-y divide-zinc-200 text-sm">
+            <thead class="bg-zinc-50 text-left text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                <tr>
+                    <th class="px-6 py-3.5">Page</th>
+                    <th class="px-4 py-3.5">Template</th>
+                    <th class="px-4 py-3.5">Status</th>
+                    <th class="px-4 py-3.5">Header Nav</th>
+                    <th class="px-6 py-3.5 text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-100">
+                {% for page in pages.data %}
+                    <tr class="hover:bg-zinc-50/70">
+                        <td class="px-6 py-4">
+                            <a href="{{ route('admin::pages::edit', page) }}" class="font-semibold text-zinc-950 hover:text-rose-600">
+                                {{ page.title }}
+                            </a>
+                            <p class="mt-0.5 font-mono text-xs text-zinc-500">/pages/{{ page.slug }}</p>
+                        </td>
+                        <td class="px-4 py-4 font-mono text-xs text-zinc-600">{{ page.template }}</td>
+                        <td class="px-4 py-4">{{ ui.post_status_badge(page.status) }}</td>
+                        <td class="px-4 py-4 text-xs text-zinc-600">
+                            {% if page.show_in_nav %}
+                                <span class="font-semibold text-emerald-700">Order #{{ page.nav_order }}</span>
+                            {% else %}
+                                <span class="text-zinc-400">Hidden</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center justify-end gap-2">
+                                <a href="{{ route('public::pages::show', page) }}" target="_blank" class="rounded-lg border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-600 hover:bg-zinc-100">
+                                    View
+                                </a>
+                                <a href="{{ route('admin::pages::edit', page) }}" class="rounded-lg border border-zinc-200 px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-100">
+                                    Edit
+                                </a>
+                                <form method="POST" action="{{ route('admin::pages::destroy', page) }}" data-confirm="Delete page '{{ page.title }}'?">
+                                    {{ csrf_field() }}
+                                    <input type="hidden" name="_method" value="DELETE">
+                                    <button type="submit" class="rounded-lg border border-rose-200 px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="px-6 py-12 text-center text-sm text-zinc-500">No static pages yet.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {{ ui.pagination(pages) }}
+{% endblock %}

@@ -1,0 +1,214 @@
+{% extends "layouts.admin" %}
+{% import "components.ui" as ui %}
+
+{% block page_title %}{{ "Edit Post" if post else "Create Post" }}{% endblock %}
+
+{% block content %}
+    <form
+        method="POST"
+        action="{{ route('admin::posts::update', post) if post else route('admin::posts::store') }}"
+        class="grid gap-8 lg:grid-cols-12"
+    >
+        {{ csrf_field() }}
+        {% if post %}
+            <input type="hidden" name="_method" value="PUT">
+        {% endif %}
+
+        <!-- Primary Markdown Editor Column -->
+        <div class="space-y-6 lg:col-span-8">
+            <div class="rounded-2xl border border-zinc-200 bg-white p-6 space-y-5">
+                <div>
+                    <label for="title" class="block text-xs font-semibold text-zinc-700">Headline</label>
+                    <input
+                        id="title"
+                        name="title"
+                        type="text"
+                        required
+                        data-slug-source
+                        value="{{ old('title', post.title if post else '') }}"
+                        placeholder="Write a compelling headline..."
+                        class="mt-1 w-full rounded-lg border border-zinc-200 px-3.5 py-2.5 text-base font-semibold text-zinc-950 focus:border-zinc-400 focus:outline-none"
+                    >
+                    {{ ui.field_error("title") }}
+                </div>
+
+                <div>
+                    <label for="slug" class="block text-xs font-semibold text-zinc-700">URL Slug</label>
+                    <div class="mt-1 flex items-center rounded-lg border border-zinc-200 bg-zinc-50 px-3">
+                        <span class="font-mono text-xs text-zinc-400">/articles/</span>
+                        <input
+                            id="slug"
+                            name="slug"
+                            type="text"
+                            data-slug-target
+                            value="{{ old('slug', post.slug if post else '') }}"
+                            placeholder="auto-generated-from-title"
+                            class="w-full bg-transparent py-2 pl-1 font-mono text-xs text-zinc-800 focus:outline-none"
+                        >
+                    </div>
+                    {{ ui.field_error("slug") }}
+                </div>
+
+                <div>
+                    <label for="excerpt" class="block text-xs font-semibold text-zinc-700">Deck / Excerpt</label>
+                    <textarea
+                        id="excerpt"
+                        name="excerpt"
+                        rows="2"
+                        placeholder="Short summary shown on cards, feeds, and social previews..."
+                        class="mt-1 w-full rounded-lg border border-zinc-200 px-3.5 py-2 text-sm focus:border-zinc-400 focus:outline-none"
+                    >{{ old('excerpt', post.excerpt if post and post.excerpt else '') }}</textarea>
+                    {{ ui.field_error("excerpt") }}
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between">
+                        <label for="body" class="block text-xs font-semibold text-zinc-700">Body (GitHub-Flavored Markdown)</label>
+                        <span data-markdown-stats class="font-mono text-[11px] text-zinc-400">0 words</span>
+                    </div>
+                    <textarea
+                        id="body"
+                        name="body"
+                        rows="18"
+                        required
+                        data-markdown-editor
+                        placeholder="## Section Heading&#10;&#10;Write your article in Markdown..."
+                        class="mt-1.5 w-full rounded-xl border border-zinc-200 px-4 py-3 font-mono text-sm leading-relaxed text-zinc-900 focus:border-zinc-400 focus:outline-none"
+                    >{{ old('body', post.body if post else '') }}</textarea>
+                    {{ ui.field_error("body") }}
+                </div>
+            </div>
+
+            <!-- SEO Metadata -->
+            <div class="rounded-2xl border border-zinc-200 bg-white p-6 space-y-4">
+                <h2 class="text-sm font-bold text-zinc-950">Search &amp; Social Metadata (Optional)</h2>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="seo_title" class="block text-xs font-semibold text-zinc-700">SEO Title Override</label>
+                        <input
+                            id="seo_title"
+                            name="seo_title"
+                            type="text"
+                            value="{{ old('seo_title', post.seo_title if post and post.seo_title else '') }}"
+                            class="mt-1 w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm focus:border-zinc-400 focus:outline-none"
+                        >
+                        {{ ui.field_error("seo_title") }}
+                    </div>
+
+                    <div>
+                        <label for="seo_description" class="block text-xs font-semibold text-zinc-700">Meta Description Override</label>
+                        <input
+                            id="seo_description"
+                            name="seo_description"
+                            type="text"
+                            value="{{ old('seo_description', post.seo_description if post and post.seo_description else '') }}"
+                            class="mt-1 w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm focus:border-zinc-400 focus:outline-none"
+                        >
+                        {{ ui.field_error("seo_description") }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Publishing Controls Sidebar -->
+        <div class="space-y-6 lg:col-span-4">
+            <div class="rounded-2xl border border-zinc-200 bg-white p-6 space-y-4">
+                <h2 class="text-sm font-bold text-zinc-950">Publishing</h2>
+
+                {% set current_status = old('status', post.status if post else 'draft') %}
+                <div>
+                    <label for="status" class="block text-xs font-semibold text-zinc-700">Status</label>
+                    <select id="status" name="status" class="mt-1 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm">
+                        <option value="draft" {{ "selected" if current_status == "draft" }}>Draft</option>
+                        <option value="published" {{ "selected" if current_status == "published" }}>Published</option>
+                        <option value="scheduled" {{ "selected" if current_status == "scheduled" }}>Scheduled</option>
+                        <option value="archived" {{ "selected" if current_status == "archived" }}>Archived</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="published_at" class="block text-xs font-semibold text-zinc-700">Publish Timestamp (UTC)</label>
+                    <input
+                        id="published_at"
+                        name="published_at"
+                        type="datetime-local"
+                        value="{{ old('published_at', post.published_at|date('%Y-%m-%dT%H:%M') if post and post.published_at else '') }}"
+                        class="mt-1 w-full rounded-lg border border-zinc-200 px-3 py-2 font-mono text-xs focus:border-zinc-400 focus:outline-none"
+                    >
+                    {{ ui.field_error("published_at") }}
+                </div>
+
+                <label class="flex items-center gap-2.5 pt-1 text-xs font-medium text-zinc-700">
+                    <input
+                        type="checkbox"
+                        name="is_featured"
+                        value="true"
+                        {{ "checked" if (post and post.is_featured) }}
+                        class="rounded border-zinc-300"
+                    >
+                    <span>Pin as Featured Hero Story</span>
+                </label>
+
+                <div class="flex items-center gap-2 pt-2">
+                    <button type="submit" class="flex-1 rounded-xl bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-zinc-800">
+                        {{ "Save Changes" if post else "Create Post" }}
+                    </button>
+                    {% if post %}
+                        <a href="{{ route('public::articles::show', post) }}" target="_blank" class="rounded-xl border border-zinc-200 px-3.5 py-2.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50">
+                            Preview &nearr;
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Taxonomy & Featured Media -->
+            <div class="rounded-2xl border border-zinc-200 bg-white p-6 space-y-4">
+                <h2 class="text-sm font-bold text-zinc-950">Classification &amp; Media</h2>
+
+                <div>
+                    <label for="category_id" class="block text-xs font-semibold text-zinc-700">Category</label>
+                    <select id="category_id" name="category_id" class="mt-1 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm">
+                        <option value="">Uncategorized</option>
+                        {% for cat in categories %}
+                            <option value="{{ cat.id }}" {{ "selected" if post and post.category_id == cat.id }}>
+                                {{ cat.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="featured_media_id" class="block text-xs font-semibold text-zinc-700">Featured Image</label>
+                    <select id="featured_media_id" name="featured_media_id" class="mt-1 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm">
+                        <option value="">None</option>
+                        {% for item in media_items %}
+                            <option value="{{ item.id }}" {{ "selected" if post and post.featured_media_id == item.id }}>
+                                {{ item.title }} ({{ item.original_name }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                {% if all_tags|length > 0 %}
+                    <div>
+                        <p class="block text-xs font-semibold text-zinc-700">Tags</p>
+                        <div class="mt-2 max-h-44 space-y-1.5 overflow-y-auto rounded-lg border border-zinc-200 p-3">
+                            {% for tag in all_tags %}
+                                <label class="flex items-center gap-2 text-xs text-zinc-700">
+                                    <input
+                                        type="checkbox"
+                                        name="tag_ids[]"
+                                        value="{{ tag.id }}"
+                                        {{ "checked" if tag.id in selected_tag_ids }}
+                                        class="rounded border-zinc-300"
+                                    >
+                                    <span>{{ tag.name }}</span>
+                                </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </form>
+{% endblock %}
